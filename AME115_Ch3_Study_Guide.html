@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高階微分方程 (Chap. 3) 完整學習指南與互動題庫</title>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']]
+  },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+  :root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --secondary: #0f766e;
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --accent-bg: #eff6ff;
+    --warn-bg: #fefce8;
+    --warn-border: #eab308;
+    --success-bg: #f0fdf4;
+    --success-border: #22c55e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    display: flex;
+    min-height: 100vh;
+  }
+  nav {
+    width: 280px;
+    background: #0f172a;
+    color: #f8fafc;
+    padding: 24px 16px;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+    border-right: 1px solid #1e293b;
+  }
+  nav h1 {
+    font-size: 1.2rem;
+    margin-bottom: 6px;
+    color: #38bdf8;
+    letter-spacing: 0.5px;
+  }
+  nav p {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    margin-bottom: 20px;
+  }
+  nav ul { list-style: none; }
+  nav li { margin-bottom: 6px; }
+  nav a {
+    display: block;
+    color: #cbd5e1;
+    text-decoration: none;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    transition: all 0.2s;
+  }
+  nav a:hover, nav a.active {
+    background: #1e293b;
+    color: #38bdf8;
+    font-weight: 600;
+  }
+  main {
+    margin-left: 280px;
+    padding: 36px 48px;
+    max-width: 1100px;
+    width: 100%;
+  }
+  header.hero {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+    color: white;
+    padding: 36px 40px;
+    border-radius: 16px;
+    margin-bottom: 32px;
+    box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.25);
+  }
+  header.hero h1 { font-size: 2rem; margin-bottom: 10px; }
+  header.hero p { font-size: 1.05rem; opacity: 0.92; }
+  section {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 30px 34px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  }
+  section h2 {
+    font-size: 1.5rem;
+    color: var(--primary-dark);
+    border-bottom: 2px solid var(--accent-bg);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  section h3 {
+    font-size: 1.18rem;
+    color: #0f172a;
+    margin: 22px 0 10px;
+  }
+  .badge {
+    background: var(--primary);
+    color: white;
+    font-size: 0.8rem;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .formula-box {
+    background: var(--accent-bg);
+    border-left: 4px solid var(--primary);
+    padding: 16px 20px;
+    border-radius: 0 10px 10px 0;
+    margin: 14px 0;
+    overflow-x: auto;
+  }
+  .formula-title {
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+  }
+  .tip-box {
+    background: var(--warn-bg);
+    border-left: 4px solid var(--warn-border);
+    padding: 14px 18px;
+    border-radius: 0 10px 10px 0;
+    margin: 14px 0;
+    font-size: 0.95rem;
+  }
+  .example-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 16px 0;
+  }
+  .example-box h4 {
+    color: var(--secondary);
+    margin-bottom: 8px;
+    font-size: 1rem;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 0.95rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 12px 14px;
+    text-align: left;
+  }
+  th {
+    background: #f1f5f9;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  tr:nth-child(even) { background: #f8fafc; }
+  .quiz-card {
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    background: #ffffff;
+    transition: border-color 0.2s;
+  }
+  .quiz-card:hover { border-color: var(--primary); }
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .quiz-tag {
+    font-size: 0.8rem;
+    background: #e0e7ff;
+    color: #3730a3;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+  .btn-toggle {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-top: 12px;
+    transition: background 0.2s;
+  }
+  .btn-toggle:hover { background: var(--primary-dark); }
+  .solution-panel {
+    display: none;
+    margin-top: 14px;
+    padding: 16px 20px;
+    background: var(--success-bg);
+    border-left: 4px solid var(--success-border);
+    border-radius: 0 8px 8px 0;
+  }
+  .solution-panel.open { display: block; }
+  .controls-bar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .btn-outline {
+    background: white;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .btn-outline:hover { background: var(--accent-bg); }
+  ul.clean-list { padding-left: 22px; margin: 10px 0; }
+  ul.clean-list li { margin-bottom: 6px; }
+  @media (max-width: 900px) {
+    body { flex-direction: column; }
+    nav { position: static; width: 100%; height: auto; }
+    main { margin-left: 0; padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <h1>Chap. 3 微分方程</h1>
+  <p>高階微分方程完整筆記與題庫</p>
+  <ul>
+    <li><a href="#sec-3-1">3.1 線性方程理論與 Wronskian</a></li>
+    <li><a href="#sec-3-2">3.2 降階法 (Reduction of Order)</a></li>
+    <li><a href="#sec-3-3">3.3 常係數齊性線性方程</a></li>
+    <li><a href="#sec-3-4">3.4 未定係數法 (Undetermined Coeff.)</a></li>
+    <li><a href="#sec-3-5">3.5 參數變換法 (Variation of Param.)</a></li>
+    <li><a href="#sec-3-6">3.6 柯西-尤拉方程 (Cauchy-Euler)</a></li>
+    <li><a href="#sec-3-7">3.7 非線性模型降階技巧</a></li>
+    <li><a href="#sec-3-8">3.8 線性模型：LRC 串聯電路</a></li>
+    <li><a href="#sec-3-12">3.12 線性微分方程組解法</a></li>
+    <li><a href="#practice-zone">精選 12 題實戰演練與詳解</a></li>
+  </ul>
+</nav>
+
+<main>
+  <header class="hero">
+    <h1>高階微分方程 (High-Order Differential Equations)</h1>
+    <p>依據講義 <strong>AME115_Ch3</strong> 完整彙整核心定義、解題公式、經典範例分析，並附帶 12 題含逐步詳解的互動練習題。</p>
+  </header>
+
+  <!-- 3.1 -->
+  <section id="sec-3-1">
+    <h2><span class="badge">3.1</span> 線性方程理論 (Theory of Linear Equations)</h2>
+    
+    <h3>1. 初始值問題 (IVP) 與邊界值問題 (BVP)</h3>
+    <div class="formula-box">
+      <div class="formula-title">n 階線性微分方程標準形式</div>
+      $$a_n(x)\frac{d^ny}{dx^n} + a_{n-1}(x)\frac{d^{n-1}y}{dx^{n-1}} + \cdots + a_1(x)\frac{dy}{dx} + a_0(x)y = g(x)$$
+      <ul class="clean-list">
+        <li><strong>齊性 (Homogeneous)：</strong>$g(x) = 0$。</li>
+        <li><strong>非齊性 (Nonhomogeneous)：</strong>$g(x) \neq 0$。</li>
+        <li><strong>初始值問題 (IVP)：</strong>在同一點 $x_0$ 給定 $n$ 個條件：$y(x_0)=y_0, y'(x_0)=y_1, \dots, y^{(n-1)}(x_0)=y_{n-1}$。若係數皆連續且 $a_n(x) \neq 0$，解<strong>存在且唯一</strong>。</li>
+        <li><strong>邊界值問題 (BVP)：</strong>在不同端點給定條件（如 $y(a)=y_0, y(b)=y_1$），可能無解、唯一解或無限多解。</li>
+      </ul>
+    </div>
+
+    <h3>2. 線性獨立與朗斯基行列式 (Wronskian)</h3>
+    <p>一組解 $y_1, y_2, \dots, y_n$ 若在區間 $I$ 上線性獨立，則稱為<strong>基本解集合 (Fundamental Set of Solutions)</strong>。判斷是否線性獨立最直接的工具是 Wronskian 行列式：</p>
+    <div class="formula-box">
+      <div class="formula-title">Wronskian 判別準則</div>
+      $$W(y_1, y_2, \dots, y_n) = \begin{vmatrix} y_1 & y_2 & \cdots & y_n \\ y_1' & y_2' & \cdots & y_n' \\ \vdots & \vdots & \ddots & \vdots \\ y_1^{(n-1)} & y_2^{(n-1)} & \cdots & y_n^{(n-1)} \end{vmatrix} \neq 0 \iff \text{線性獨立}$$
+    </div>
+
+    <h3>3. 通解結構與疊加原理 (Superposition Principle)</h3>
+    <div class="formula-box">
+      <div class="formula-title">非齊性線性微分方程通解公式</div>
+      $$y = y_c + y_p = \underbrace{c_1y_1 + c_2y_2 + \cdots + c_ny_n}_{\text{輔助函數 (齊性通解)}} + \underbrace{y_p}_{\text{特解}}$$
+    </div>
+    <div class="tip-box">
+      <strong>💡 記憶口訣：</strong>求非齊性方程永遠分兩步：先令右邊 $=0$ 求出齊性通解 $y_c$，再針對右邊的 $g(x)$ 找出一個特解 $y_p$，兩者相加即為最終答案！若 $g(x) = g_1(x) + g_2(x)$，則特解也可拆開各自求再相加：$y_p = y_{p1} + y_{p2}$。
+    </div>
+  </section>
+
+  <!-- 3.2 -->
+  <section id="sec-3-2">
+    <h2><span class="badge">3.2</span> 降階法 (Reduction of Order)</h2>
+    <p>當我們已經知道二階齊性線性微分方程 $y'' + P(x)y' + Q(x)y = 0$ 的一個非零解 $y_1(x)$ 時，可假設第二個線性獨立解為 $y_2(x) = u(x)y_1(x)$，將原方程降為一階線性方程求解。</p>
+    <div class="formula-box">
+      <div class="formula-title">降階法第二解公式（務必先將 $y''$ 係數化為 1！）</div>
+      $$y_2(x) = y_1(x) \int \frac{e^{-\int P(x)\,dx}}{y_1^2(x)}\,dx$$
+    </div>
+    <div class="example-box">
+      <h4>範例速覽：已知 $y_1 = x^2$ 是 $x^2y'' - 3xy' + 4y = 0$ 的解，求通解。</h4>
+      <p><strong>步驟 1：</strong>先同除 $x^2$ 化為標準型：$y'' - \frac{3}{x}y' + \frac{4}{x^2}y = 0$，得 $P(x) = -\frac{3}{x}$。</p>
+      <p><strong>步驟 2：</strong>代入公式：$e^{-\int (-3/x)dx} = e^{3\ln x} = x^3$。</p>
+      <p><strong>步驟 3：</strong>$y_2(x) = x^2 \int \frac{x^3}{(x^2)^2}\,dx = x^2 \int \frac{1}{x}\,dx = x^2 \ln x$。故通解為 $y = c_1x^2 + c_2x^2\ln x$。</p>
+    </div>
+  </section>
+
+  <!-- 3.3 -->
+  <section id="sec-3-3">
+    <h2><span class="badge">3.3</span> 常係數齊性線性微分方程</h2>
+    <p>對於 $a_ny^{(n)} + \cdots + a_1y' + a_0y = 0$，假設解為 $y = e^{mx}$，代入可得<strong>輔助方程 (Auxiliary Equation)</strong>：$a_nm^n + \cdots + a_1m + a_0 = 0$。根據根的性質直接寫出通解：</p>
+    <table>
+      <thead>
+        <tr>
+          <th>輔助方程根的情況</th>
+          <th>對應的通解形式</th>
+          <th>高階推廣（重根 $k$ 次）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>相異實根</strong> $m_1 \neq m_2$</td>
+          <td>$y = c_1e^{m_1x} + c_2e^{m_2x}$</td>
+          <td>每個相異根各自配一個 $c_ie^{m_ix}$</td>
+        </tr>
+        <tr>
+          <td><strong>重實根</strong> $m_1 = m_2 = m$</td>
+          <td>$y = e^{mx}(c_1 + c_2x)$</td>
+          <td>$e^{mx}(c_1 + c_2x + c_3x^2 + \cdots + c_kx^{k-1})$</td>
+        </tr>
+        <tr>
+          <td><strong>共軛複數根</strong> $m = \alpha \pm i\beta$</td>
+          <td>$y = e^{\alpha x}(c_1\cos\beta x + c_2\sin\beta x)$</td>
+          <td>乘上 $(c_1 + c_2x + \cdots + c_kx^{k-1})$</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="tip-box">
+      <strong>⚠️ 特別注意：</strong>遇到三階以上（例如 $3m^3 + 5m^2 + 10m - 4 = 0$），可使用<strong>有理根定理</strong>（常數項因數 $\div$ 首項係數因數，即 $\pm p/q$）先猜出一個根，再用長除法降為二次方程求解。
+    </div>
+  </section>
+
+  <!-- 3.4 -->
+  <section id="sec-3-4">
+    <h2><span class="badge">3.4</span> 未定係數法 (Undetermined Coefficients)</h2>
+    <p>適用條件：<strong>(1) 左側必須為常係數</strong>；<strong>(2) 右側 $g(x)$ 必須為多項式、指數 $e^{ax}$、$\sin bx$、$\cos bx$ 或它們的有限和與乘積</strong>。</p>
+    <table>
+      <thead>
+        <tr>
+          <th>右側函數 $g(x)$</th>
+          <th>特解 $y_p$ 的初始猜測形式</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>$n$ 次多項式 $P_n(x)$</td>
+          <td>$A_nx^n + A_{n-1}x^{n-1} + \cdots + A_1x + A_0$</td>
+        </tr>
+        <tr>
+          <td>指數函數 $ke^{ax}$</td>
+          <td>$Ae^{ax}$</td>
+        </tr>
+        <tr>
+          <td>三角函數 $\sin bx$ 或 $\cos bx$</td>
+          <td>$A\cos bx + B\sin bx$（兩者必須成對出現！）</td>
+        </tr>
+        <tr>
+          <td>乘積型 $P_n(x)e^{ax}\cos bx$</td>
+          <td>$(A_nx^n + \cdots + A_0)e^{ax}\cos bx + (B_nx^n + \cdots + B_0)e^{ax}\sin bx$</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="tip-box">
+      <strong>🚨 黃金修正法則（撞根處理）：</strong><br>
+      寫出 $y_p$ 初始猜測後，<strong>務必先檢查是否與齊性解 $y_c$ 中的任何一項重複</strong>！若重複，必須將該組 $y_p$ 整體乘以 $x^s$（$s$ 取最小正整數，直到完全不與 $y_c$ 重複為止）。例如：$y_c = c_1e^x + c_2xe^x$ 且 $g(x) = e^x$，則 $y_p$ 必須設為 $Ax^2e^x$。
+    </div>
+  </section>
+
+  <!-- 3.5 -->
+  <section id="sec-3-5">
+    <h2><span class="badge">3.5</span> 參數變換法 (Variation of Parameters)</h2>
+    <p>當右側出現 $\tan x, \sec x, \csc x, \ln x, 1/x$ 等無法用未定係數法猜測的函數，或左側為變係數時，一律使用萬能的<strong>參數變換法</strong>。</p>
+    <div class="formula-box">
+      <div class="formula-title">二階標準型 $y'' + P(x)y' + Q(x)y = f(x)$ 求解公式</div>
+      <p>已知齊性基本解 $y_1, y_2$，設特解 $y_p = u_1(x)y_1(x) + u_2(x)y_2(x)$，則：</p>
+      $$W = \begin{vmatrix} y_1 & y_2 \\ y_1' & y_2' \end{vmatrix}, \quad W_1 = \begin{vmatrix} 0 & y_2 \\ f(x) & y_2' \end{vmatrix} = -y_2 f(x), \quad W_2 = \begin{vmatrix} y_1 & 0 \\ y_1' & f(x) \end{vmatrix} = y_1 f(x)$$
+      $$u_1 = \int \frac{W_1}{W}\,dx = -\int \frac{y_2(x)f(x)}{W}\,dx, \qquad u_2 = \int \frac{W_2}{W}\,dx = \int \frac{y_1(x)f(x)}{W}\,dx$$
+    </div>
+    <div class="tip-box">
+      <strong>⚠️ 易錯提醒：</strong>使用公式前，<strong>絕對要先將原方程式同除首項係數 $a_2(x)$</strong>，確保 $y''$ 前面的係數為 $1$，右側才是真正的 $f(x)$！（如講義範例 $4y'' + 36y = \csc 3x \implies f(x) = \frac{1}{4}\csc 3x$）。
+    </div>
+  </section>
+
+  <!-- 3.6 -->
+  <section id="sec-3-6">
+    <h2><span class="badge">3.6</span> 柯西-尤拉方程 (Cauchy-Euler Equation)</h2>
+    <p>特徵：每一項的導數階數與 $x$ 的次方數完全相同，形式為 $ax^2y'' + bxy' + cy = g(x)$（平移型 $A(x-x_0)^2y'' + B(x-x_0)y' + Cy = g(x)$ 可令 $u = x - x_0$ 轉換）。</p>
+    <div class="formula-box">
+      <div class="formula-title">方法一：直接代入 $y = x^m$ 求解輔助方程</div>
+      <p>二階輔助方程為：<strong>$am(m-1) + bm + c = 0$</strong>（注意是 $m(m-1)$ 而非 $m^2$！）</p>
+      <ul class="clean-list">
+        <li><strong>相異實根 $m_1 \neq m_2$：</strong>$y = c_1x^{m_1} + c_2x^{m_2}$</li>
+        <li><strong>重實根 $m_1 = m_2 = m$：</strong>$y = x^m(c_1 + c_2\ln x)$</li>
+        <li><strong>共軛複根 $m = \alpha \pm i\beta$：</strong>$y = x^\alpha\big[c_1\cos(\beta\ln x) + c_2\sin(\beta\ln x)\big]$</li>
+      </ul>
+    </div>
+    <div class="formula-box">
+      <div class="formula-title">方法二：變數變換 $x = e^t$（非齊性 Cauchy-Euler 必殺技）</div>
+      <p>令 $t = \ln x$，則 $xy' = \frac{dY}{dt}$，且 $x^2y'' = \frac{d^2Y}{dt^2} - \frac{dY}{dt}$。代入後可直接把整條方程變成<strong>常係數線性微分方程</strong>，就能用未定係數法求特解了！</p>
+    </div>
+  </section>
+
+  <!-- 3.7 -->
+  <section id="sec-3-7">
+    <h2><span class="badge">3.7</span> 非線性模型降階技巧 (Nonlinear Models)</h2>
+    <p>針對兩類特殊的二階非線性微分方程，可透過變數代換降為一階微分方程求解：</p>
+    <table>
+      <thead>
+        <tr>
+          <th>缺項類型</th>
+          <th>變數代換方式</th>
+          <th>轉換後的一階方程</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>缺應變數 $y$：</strong>$F(x, y', y'') = 0$</td>
+          <td>令 $u = y'$，則 $y'' = \frac{du}{dx}$</td>
+          <td>$F\left(x, u, \frac{du}{dx}\right) = 0$</td>
+        </tr>
+        <tr>
+          <td><strong>缺自變數 $x$：</strong>$F(y, y', y'') = 0$</td>
+          <td>令 $u = y'$，利用連鎖律得 $y'' = u\frac{du}{dy}$</td>
+          <td>$F\left(y, u, u\frac{du}{dy}\right) = 0$</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 3.8 -->
+  <section id="sec-3-8">
+    <h2><span class="badge">3.8</span> 線性模型：LRC 串聯電路與振幅相位合併</h2>
+    <div class="formula-box">
+      <div class="formula-title">LRC 串聯電路微分方程（電流 $i = \frac{dq}{dt}$）</div>
+      $$L\frac{d^2q}{dt^2} + R\frac{dq}{dt} + \frac{1}{C}q = E(t)$$
+      <ul class="clean-list">
+        <li><strong>過阻尼 (Overdamped)：</strong>$R^2C^2 - 4LC > 0$（兩相異實根）</li>
+        <li><strong>臨界阻尼 (Critically damped)：</strong>$R^2C^2 - 4LC = 0$（重實根）</li>
+        <li><strong>欠阻尼 (Underdamped)：</strong>$R^2C^2 - 4LC < 0$（共軛複根，產生衰減振盪）</li>
+        <li><strong>穩態電流 (Steady-State)：</strong>當 $E(t) = E_0\sin\gamma t$ 時，電抗 $X = L\gamma - \frac{1}{C\gamma}$，阻抗 $Z = \sqrt{X^2 + R^2}$。</li>
+      </ul>
+    </div>
+    <div class="formula-box">
+      <div class="formula-title">簡諧運動相位合併公式</div>
+      $$c_1\cos\omega t + c_2\sin\omega t = A\sin(\omega t + \phi), \quad \text{其中 } A = \sqrt{c_1^2 + c_2^2}, \quad \tan\phi = \frac{c_1}{c_2}$$
+    </div>
+  </section>
+
+  <!-- 3.12 -->
+  <section id="sec-3-12">
+    <h2><span class="badge">3.12</span> 線性微分方程組解法</h2>
+    <h3>方法一：系統消去法 (Systematic Elimination)</h3>
+    <p>將微分符號寫成運算子 $D = \frac{d}{dt}$，像解二元一次聯立方程式一樣，乘上適當的 $D$ 多項式消去其中一個變數，求出各自通解後，<strong>務必代回原方程式之一，找出常數之間的關係</strong>（獨立常數個數須等於系統總階數）。</p>
+    <h3>方法二：特徵值法 (Eigenvalue / Phase Plane Method)</h3>
+    <div class="formula-box">
+      <div class="formula-title">一階常係數齊性線性方程組 $\mathbf{y}' = A\mathbf{y}$</div>
+      <p>1. 解特徵方程式 $\det(A - \lambda I) = 0$ 求出特徵值 $\lambda_1, \lambda_2, \dots, \lambda_n$。</p>
+      <p>2. 對每個 $\lambda_i$ 解 $(A - \lambda_i I)\mathbf{x}_i = \mathbf{0}$ 求出對應的特徵向量 $\mathbf{x}_i$。</p>
+      <p>3. 當有 $n$ 個線性獨立特徵向量時，通解為：$\mathbf{y}(t) = c_1\mathbf{x}_1e^{\lambda_1t} + c_2\mathbf{x}_2e^{\lambda_2t} + \cdots + c_n\mathbf{x}_ne^{\lambda_nt}$</p>
+    </div>
+  </section>
+
+  <!-- Practice Quiz Zone -->
+  <section id="practice-zone">
+    <h2><span class="badge">實戰題庫</span> 精選 12 題練習與逐步詳解</h2>
+    <p>涵蓋 3.1 至 3.12 所有核心考點。建議先在紙上演算，再點擊「顯示 / 隱藏詳解」核對步驟與答案！</p>
+    <div class="controls-bar">
+      <button class="btn-outline" onclick="toggleAll(true)">全部展開詳解</button>
+      <button class="btn-outline" onclick="toggleAll(false)">全部收合詳解</button>
+    </div>
+
+    <!-- Q1 -->
+    <div class="quiz-card">
+      <div class="quiz-header">
+        <strong>第 1 題（3.1 理論與 Wronskian）</strong>
+        <span class="quiz-tag">基本解集合判斷</span>
+      </div>
+      <p>驗證函數組 $y_1 = e^{2x}$ 與 $y_2 = e^{-5x}$ 在 $(-\infty, \infty)$ 上是否構成微分方程 $y'' + 3y' - 10y = 0$ 的基本解集合（Fundamental Set of Solutions），並寫出其通解。</p>
+      <button class="btn-toggle" onclick="toggleSol(this)">顯示 / 隱藏詳解</button>
+      <div class="solution-panel">
+        <p><strong>1. 驗證是否為解：</strong></p>
+        <p>對 $y_1 = e^{2x}$：$y_1'' + 3y_1' - 10y_1 = 4e^{2x} + 3(2e^{2x}) - 10e^{2x} = 0$（成立）。</p>
+        <p>對 $y_2 = e^{-5x}$：$y_2'' + 3y_2' - 10y_2 = 25e^{-5x} + 3(-5e^{-5x}) - 10e^{-5x} = 0$（成立）。</p>
+        <p><strong>2. 計算 Wronskian 驗證線性獨立：</strong></p>
+        $$W(e^{2x}, e^{-5x}) = \begin{vmatrix} e^{2x} & e^{-5x} \\ 2e^{2x} & -5e^{-5x} \end{vmatrix} = -5e^{-3x} - 2e^{-3x} = -7e^{-3x} \neq 0 \quad (\forall x \in \mathbb{R})$$
+        <p><strong>結論：</strong>兩者線性獨立，故構成基本解集合，通解為 $y = c_1e^{2x} + c_2e^{-5x}$。</p>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="quiz-card">
+      <div class="quiz-header">
+        <strong>第 2 題（3.2 降階法 Reduction of Order）</strong>
+        <span class="quiz-tag">已知一解求通解</span>
+      </div>
+      <p>已知 $y_1 = e^{3x}$ 是二階齊性微分方程 $y'' - 6y' + 9y = 0$ 的一個解，請利用降階法求出第二個線性獨立解 $y_2(x)$ 與通解。</p>
+      <button class="btn-toggle" onclick="toggleSol(this)">顯示 / 隱藏詳解</button>
+      <div class="solution-panel">
+        <p><strong>步驟 1：</strong>方程已為標準型 $y'' + P(x)y' + Q(x)y = 0$，其中 $P(x) = -6$。</p>
+        <p><strong>步驟 2：</strong>代入降階法公式：</p>
+        $$y_2(x) = y_1(x)\int \frac{e^{-\int (-6)\,dx}}{y_1^2(x)}\,dx = e^{3x}\int \frac{e^{6x}}{(e^{3x})^2}\,dx = e^{3x}\int 1\,dx = xe^{3x}$$
+        <p><strong>結論：</strong>第二個解為 $y_2 = xe^{3x}$，通解為 $y = c_1e^{3x} + c_2xe^{3x}$。</p>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="quiz-card">
+      <div class="quiz-header">
+        <strong>第 3 題（3.3 常係數齊性方程 — 複數根與 IVP）</strong>
+        <span class="quiz-tag">初始值問題</span>
+      </div>
+      <p>求解初始值問題：$y'' + 4y' + 13y = 0$，初始條件為 $y(0) = 2$，$y'(0) = -1$。</p>
+      <button class="btn-toggle" onclick="toggleSol(this)">顯示 / 隱藏詳解</button>
+      <div class="solution-panel">
+        <p><strong>步驟 1（輔助方程）：</strong>$m^2 + 4m + 13 = 0 \implies m = \frac{-4 \pm \sqrt{16 - 52}}{2} = -2 \pm 3i$。</p>
+        <p><strong>步驟 2（通解）：</strong>$y(x) = e^{-2x}(c_1\cos 3x + c_2\sin 3x)$。</p>
+        <p><strong>步驟 3（代入初始條件）：</strong></p>
+        <p>$y(0) = 1 \cdot (c_1 \cdot 1 + 0) = 2 \implies c_1 = 2$。</p>
+        <p>微分得 $y'(x) = -2e^{-2x}(2\cos 3x + c_2\sin 3x) + e^{-2x}(-6\sin 3x + 3c_2\cos 3x)$。</p>
+        <p>代入 $x = 0$：$y'(0) = -2(2) + 3c_2 = -1 \implies 3c_2 = 3 \implies c_2 = 1$。</p>
+        <p><strong>特解答案：</strong>$y(x) = e^{-2x}(2\cos 3x + \sin 3x)$。</p>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="quiz-card">
+      <div class="quiz-header">
+        <strong>第 4 題（3.3 高階常係數齊性方程）</strong>
+        <span class="quiz-tag">三階有理根分解</span>
+      </div>
+      <p>求三階齊性微分方程 $y''' - 4y'' + y' + 6y = 0$ 的通解。</p>
+      <button class="btn-toggle" onclick="toggleSol(this)">顯示 / 隱藏詳解</button>
+      <div class="solution-panel">
+        <p><strong>步驟 1：</strong>輔助方程為 $m^3 - 4m^2 + m + 6 = 0$。</p>
+        <p><strong>步驟 2：</strong>測試常數項 $6$ 的因數 $\pm 1, \pm 2, \pm 3, \pm 6$。代入 $m = -1$ 得 $(-1) - 4 - 1 + 6 = 0$，故 $(m+1)$ 為因式。</p>
+        <p><strong>步驟 3：</strong>因式分解：$(m + 1)(m^2 - 5m + 6) = (m + 1)(m - 2)(m - 3) = 0$，得三相異實根 $m = -1, 2, 3$。</p>
+        <p><strong>通解答案：</strong>$y = c_1e^{-x} + c_2e^{2x} + c_3e^{3x}$。</p>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="quiz-card">
+      <div class="quiz-header">
+        <strong>第 5 題（3.4 未定係數法 — 多項式與指數）</strong>
+        <span class="quiz-tag">基礎特解</span>
+      </div>
+      <p>求非齊性微分方程 $y'' - 2y' - 3y = 6x + 4e^{2x}$ 的通解。</p>
+      <button class="btn-toggle" onclick="toggleSol(this)">顯示 / 隱藏詳解</button>
+      <div class="solution-panel">
+        <p><strong>步驟 1（齊性解 $y_c$）：</strong>$m^2 - 2m - 3 = (m-3)(m+1) = 0 \implies y_c = c_1e^{3x} + c_2e^{-x}$。</p>
+        <p><strong>步驟 2（假設特解 $y_p$）：</strong>右式各項皆未與 $y_c$ 重複，設 $y_p = Ax + B + Ce^{2x}$。</p>
+        <p>微分得 $y_p' = A + 2Ce^{2x}$，$y_p'' = 4Ce^{2x}$。</p>
+        <p><strong>步驟 3（代入比較係數）：</strong></p>
+        $$4Ce^{2x} - 2(A + 2Ce^{2x}) - 3(Ax + B + Ce^{2x}) = -3Ax + (-2A - 3B) - 3Ce^{2x} = 6x + 4e^{2x}$$
+        <p>比較係數得：$-3A = 6 \implies A = -2$；$-2(-2) - 3B = 0 \implies B = \frac{4}{3}$；$-3C = 4 \implies C = -\frac{4}{3}$。</p>
+        <p><strong>通解答案：</strong>$y = c_1e^{3x} + c_2e^{-x} - 2x + \frac{4}{3} - \frac{4}{3}e^{2x}$。</p>
+      </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="quiz-card">
+      <div class="quiz-header">
+        <strong>第 6 題（3.4 未定係數法 — 撞根修正）</strong>
+        <span class="quiz-tag">高頻考點</span>
+      </div>
+      <p>求非齊性微分方程 $y'' - 4y' + 4y = 6e^{2x}$ 的通解。</p>
+      <button class="btn-toggle" onclick="toggleSol(this)">顯示 / 隱藏詳解</button>
+      <div class="solution-panel">
+        <p><strong>步驟 1（齊性解 $y_c$）：</strong>$m^2 - 4m + 4 = (m-2)^2 = 0 \implies y_c = c_1e^{2x} + c_2xe^{2x}$。</p>
+        <p><strong>步驟 2（撞根修正）：</strong>右側為 $6e^{2x}$，因 $e^{2x}$ 與 $xe^{2x}$ 皆已出現在 $y_c$ 中，故必須乘上 $x^2$，設 $y_p = Ax^2e^{2x}$。</p>
+        <p><strong>步驟 3（微分代入）：</strong></p>
+        <p>$y_p' = A(2x + 2x^2)e^{2x}$，$y_p'' = A(2 + 8x + 4x^2)e^{2x}$。</p>
+        <p>代入原式：$y_p'' - 4y_p' + 4y_p = 2Ae^{2x} = 6e^{2x} \implies A = 3$。</p>
+        <p><strong>通解答案：</strong>$y = c_1e^{2x} + c_2xe^{2x} + 3x^2e^{2x}$。</p>
+      </div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="quiz-card">
+      <div class="quiz-header">
+        <strong>第 7 題（3.5 參數變換法 Variation of Parameters）</strong>
+        <span class="quiz-tag">三角非齊性項</span>
+      </div>
+      <p>利用參數變換法求 $y'' + y = \sec x$（在 $-\frac{\pi}{2} < x < \frac{\pi}{2}$ 區間上）的通解。</p>
+      <button class="btn-toggle" onclick="toggleSol(this)">顯示 / 隱藏詳解</button>
+      <div class="solution-panel">
+        <p><strong>步驟 1（齊性解）：</strong>$m^2 + 1 = 0 \implies y_1 = \cos x, \; y_2 = \sin x$。</p>
+        <p><strong>步驟 2（計算 Wronskian）：</strong></p>
+        $$W = \begin{vmatrix} \cos x & \sin x \\ -\sin x & \cos x \end{vmatrix} = \cos^2 x + \sin^2 x = 1$$
+        <p><strong>步驟 3（求 $u_1, u_2$）：</strong>已知 $f(x) = \sec x = \frac{1}{\cos x}$。</p>
+        $$u_1 = -\int \frac{y_2 f(x)}{W}\,dx = -\int \sin x \cdot \frac{1}{\cos x}\,dx = \ln|\cos x|$$
+        $$u_2 = \int \frac{y_1 f(x)}{W}\,dx = \int \cos x \cdot \frac{1}{\cos x}\,dx = \int 1\,dx = x$$
+        <p><strong>步驟 4（組合特解與通解）：</strong>$y_p = u_1y_1 + u_2y_2 = \cos x\ln|\cos x| + x\sin x$。</p>
+        <p><strong>通解答案：</strong>$y = c_1\cos x + c_2\sin x + \cos x\ln|\cos x| + x\sin x$。</p>
+      </div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="quiz-card">
+      <div class="quiz-header">
+        <strong>第 8 題（3.6 柯西-尤拉方程 — 齊性方程）</strong>
+        <span class="quiz-tag">Cauchy-Euler</span>
+      </div>
+      <p>求柯西-尤拉方程 $x^2y'' + 5xy' + 4y = 0$（$x > 0$）的通解。</p>
+      <button class="btn-toggle" onclick="toggleSol(this)">顯示 / 隱藏詳解</button>
+      <div class="solution-panel">
+        <p><strong>步驟 1（輔助方程）：</strong>代入 $y = x^m$，得 $m(m-1) + 5m + 4 = 0$。</p>
+        <p><strong>步驟 2（化簡求解）：</strong>$m^2 + 4m + 4 = (m + 2)^2 = 0 \implies m_1 = m_2 = -2$（重實根）。</p>
+        <p><strong>步驟 3（套用重根公式）：</strong></p>
+        <p><strong>通解答案：</strong>$y = x^{-2}(c_1 + c_2\ln x)$。</p>
+      </div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="quiz-card">
+      <div class="quiz-header">
+        <strong>第 9 題（3.6 柯西-尤拉方程 — 非齊性變數變換）</strong>
+        <span class="quiz-tag">$x = e^t$ 轉換法</span>
+      </div>
+      <p>求非齊性柯西-尤拉方程 $x^2y'' - 3xy' + 4y = x^2$（$x > 0$）的通解。</p>
+      <button class="btn-toggle" onclick="toggleSol(this)">顯示 / 隱藏詳解</button>
+      <div class="solution-panel">
+        <p><strong>步驟 1（變數變換）：</strong>令 $x = e^t$（即 $t = \ln x$），利用 $x^2y'' = Y'' - Y'$ 與 $xy' = Y'$ 代入：</p>
+        $$(Y'' - Y') - 3Y' + 4Y = (e^t)^2 \implies Y'' - 4Y' + 4Y = e^{2t}$$
+        <p><strong>步驟 2（解常係數方程）：</strong></p>
+        <p>齊性解：$m^2 - 4m + 4 = 0 \implies m = 2, 2 \implies Y_c(t) = c_1e^{2t} + c_2te^{2t}$。</p>
+        <p>特解：因 $e^{2t}$ 撞二重根，設 $Y_p(t) = At^2e^{2t}$。代入得 $2Ae^{2t} = e^{2t} \implies A = \frac{1}{2}$。</p>
+        <p>故 $Y(t) = c_1e^{2t} + c_2te^{2t} + \frac{1}{2}t^2e^{2t}$。</p>
+        <p><strong>步驟 3（代回 $t = \ln x$ 與 $e^t = x$）：</strong></p>
+        <p><strong>通解答案：</strong>$y(x) = c_1x^2 + c_2x^2\ln x + \frac{1}{2}x^2(\ln x)^2$。</p>
+      </div>
+    </div>
+
+    <!-- Q10 -->
+    <div class="quiz-card">
+      <div class="quiz-header">
+        <strong>第 10 題（3.7 非線性微分方程降階）</strong>
+        <span class="quiz-tag">缺應變數 $y$ 型</span>
+      </div>
+      <p>求解二階非線性微分方程：$xy'' + y' = 4x$。</p>
+      <button class="btn-toggle" onclick="toggleSol(this)">顯示 / 隱藏詳解</button>
+      <div class="solution-panel">
+        <p><strong>步驟 1（變數代換）：</strong>方程中缺少應變數 $y$，令 $u = y'$，則 $y'' = \frac{du}{dx}$。</p>
+        <p>原式變為一階線性微分方程：$x\frac{du}{dx} + u = 4x$。</p>
+        <p><strong>步驟 2（觀察全微分或積分因子）：</strong>左側正好是 $(xu)' = 4x$，兩邊對 $x$ 積分：</p>
+        $$xu = 2x^2 + c_1 \implies u = \frac{dy}{dx} = 2x + \frac{c_1}{x}$$
+        <p><strong>步驟 3（再次積分求 $y$）：</strong></p>
+        <p><strong>通解答案：</strong>$y = x^2 + c_1\ln|x| + c_2$。</p>
+      </div>
+    </div>
+
+    <!-- Q11 -->
+    <div class="quiz-card">
+      <div class="quiz-header">
+        <strong>第 11 題（3.8 LRC 串聯電路應用）</strong>
+        <span class="quiz-tag">物理工程模型</span>
+      </div>
+      <p>一 LRC 串聯電路中，電感 $L = 1\text{ H}$，電阻 $R = 6\,\Omega$，電容 $C = 0.04\text{ F}$，無外加電動勢 $E(t) = 0$。若初始電荷 $q(0) = 2\text{ C}$，初始電流 $i(0) = 0\text{ A}$，求電荷函數 $q(t)$ 並判斷阻尼類型。</p>
+      <button class="btn-toggle" onclick="toggleSol(this)">顯示 / 隱藏詳解</button>
+      <div class="solution-panel">
+        <p><strong>步驟 1（建立微分方程）：</strong>$\frac{1}{C} = \frac{1}{0.04} = 25$，故方程為 $q'' + 6q' + 25q = 0$。</p>
+        <p><strong>步驟 2（判斷阻尼並求通解）：</strong>輔助方程 $m^2 + 6m + 25 = 0 \implies m = \frac{-6 \pm \sqrt{36 - 100}}{2} = -3 \pm 4i$。</p>
+        <p>因出現共軛複根，此電路為<strong>欠阻尼 (Underdamped)</strong>，通解為 $q(t) = e^{-3t}(c_1\cos 4t + c_2\sin 4t)$。</p>
+        <p><strong>步驟 3（代入初始條件）：</strong></p>
+        <p>$q(0) = c_1 = 2$。</p>
+        <p>$i(t) = q'(t) = -3e^{-3t}(2\cos 4t + c_2\sin 4t) + e^{-3t}(-8\sin 4t + 4c_2\cos 4t)$。</p>
+        <p>代入 $i(0) = 0$：$-6 + 4c_2 = 0 \implies c_2 = \frac{3}{2}$。</p>
+        <p><strong>最終答案：</strong>$q(t) = e^{-3t}\left(2\cos 4t + \frac{3}{2}\sin 4t\right)$（欠阻尼）。</p>
+      </div>
+    </div>
+
+    <!-- Q12 -->
+    <div class="quiz-card">
+      <div class="quiz-header">
+        <strong>第 12 題（3.12 線性微分方程組）</strong>
+        <span class="quiz-tag">系統消去法 / 特徵值法</span>
+      </div>
+      <p>求解一階常係數線性微分方程組：$\begin{cases} \frac{dx}{dt} = 4x - 2y \\ \frac{dy}{dt} = x + y \end{cases}$</p>
+      <button class="btn-toggle" onclick="toggleSol(this)">顯示 / 隱藏詳解</button>
+      <div class="solution-panel">
+        <p><strong>解法一（系統消去法）：</strong></p>
+        <p>1. 改寫為微分運算子形式：$(D - 4)x + 2y = 0$ 且 $-x + (D - 1)y = 0$。</p>
+        <p>2. 消去 $y$：將第二式乘上 $2$ 與第一式對消，得 $\big[(D - 4)(D - 1) + 2\big]x = 0 \implies (D^2 - 5D + 6)x = 0$。</p>
+        <p>3. 輔助方程 $m^2 - 5m + 6 = (m - 2)(m - 3) = 0 \implies x(t) = c_1e^{2t} + c_2e^{3t}$。</p>
+        <p>4. 由第一式得 $y = \frac{1}{2}(4x - x')$：代入 $x' = 2c_1e^{2t} + 3c_2e^{3t}$，得：</p>
+        $$y(t) = \frac{1}{2}\big[(4c_1 - 2c_1)e^{2t} + (4c_2 - 3c_2)e^{3t}\big] = c_1e^{2t} + \frac{1}{2}c_2e^{3t}$$
+        <p><strong>解法二（特徵值法驗證）：</strong></p>
+        <p>矩陣 $A = \begin{bmatrix} 4 & -2 \\ 1 & 1 \end{bmatrix}$，特徵方程 $(4-\lambda)(1-\lambda) + 2 = \lambda^2 - 5\lambda + 6 = 0 \implies \lambda_1 = 2, \lambda_2 = 3$。</p>
+        <p>對應特徵向量 $\mathbf{v}_1 = \begin{bmatrix} 1 \\ 1 \end{bmatrix}, \mathbf{v}_2 = \begin{bmatrix} 2 \\ 1 \end{bmatrix}$，寫成向量形式為 $\mathbf{y}(t) = c_1\begin{bmatrix} 1 \\ 1 \end{bmatrix}e^{2t} + c_2\begin{bmatrix} 2 \\ 1 \end{bmatrix}e^{3t}$（與解法一完全等價）。</p>
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<script>
+function toggleSol(btn) {
+  const panel = btn.nextElementSibling;
+  panel.classList.toggle('open');
+}
+function toggleAll(show) {
+  document.querySelectorAll('.solution-panel').forEach(panel => {
+    if (show) panel.classList.add('open');
+    else panel.classList.remove('open');
+  });
+}
+const sections = document.querySelectorAll('section');
+const navLinks = document.querySelectorAll('nav a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(sec => {
+    const top = sec.offsetTop - 120;
+    if (pageYOffset >= top) current = sec.getAttribute('id');
+  });
+  navLinks.forEach(a => {
+    a.classList.remove('active');
+    if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
